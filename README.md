@@ -68,7 +68,8 @@
 ### TODO
 - [x] Release checkpoints.
 - [x] Release inference code.
-- [x] Release gradio demo. 
+- [x] Release gradio demo.
+- [x] Release training code. 
 
   
 ## Results
@@ -298,13 +299,50 @@ Options:
 
 #### 💃🏻 Interactive Demo
 
-We also provide an interactive demo for object removal, allowing users to select any object they wish to remove from a video. You can try the demo on [Hugging Face](https://huggingface.co/spaces/Kunbyte/ROSE) or run it [locally](https://github.com/Kunbyte-AI/ROSE/tree/main/hugging_face). 
+We also provide an interactive demo for object removal, allowing users to select any object they wish to remove from a video. You can try the demo on [Hugging Face](https://huggingface.co/spaces/Kunbyte/ROSE) or run it [locally](https://github.com/Kunbyte-AI/ROSE/tree/main/hugging_face).
 
 <!-- <div align="center">
   <img src="./web-demos/hugging_face/assets/demo.gif" alt="Demo GIF" style="max-width: 512px; height: auto;">
 </div> -->
-<!-- 
+<!--
 *Please note that the demo's interface and usage may differ from the GIF animation above. For detailed instructions, refer to the [user guide](https://github.com/sczhou/ProPainter/blob/main/web-demos/hugging_face/README.md).* -->
+
+## Training
+
+We provide a complete training pipeline to train or fine-tune the ROSE model on your own data.
+
+### Quick Start Training
+
+1. **Prepare your data**: Create an annotation file (JSON or CSV format) describing your videos/images. See examples in [`data/train_annotations_example.json`](./data/train_annotations_example.json).
+
+2. **Start training**:
+   ```bash
+   # Single GPU
+   bash scripts/train_single_gpu.sh
+
+   # Multi-GPU (configure accelerate first)
+   accelerate config
+   bash scripts/train_multi_gpu.sh
+   ```
+
+3. **Monitor training**:
+   ```bash
+   tensorboard --logdir outputs/rose_training/logs
+   ```
+
+For detailed training instructions, see:
+- 📖 [**Quick Start Guide**](QUICKSTART_TRAINING.md) - Get started in 5 minutes
+- 📚 [**Full Training Guide**](TRAINING.md) - Comprehensive training documentation
+
+### Training Features
+- ✅ Only trains WanTransformer3D (1.3B params) while keeping other components frozen
+- ✅ Supports single-GPU and multi-GPU distributed training
+- ✅ Automatic mask generation for inpainting
+- ✅ Mixed precision training (fp16/bf16)
+- ✅ Gradient checkpointing for memory efficiency
+- ✅ EMA (Exponential Moving Average) for better results
+- ✅ Resume training from checkpoints
+- ✅ TensorBoard logging and validation
 
 
 

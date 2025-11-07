@@ -1,0 +1,6 @@
+file_path,text,type
+videos/sample_001.mp4,Remove the person walking on the street with their shadow,video
+videos/sample_002.mp4,Remove the car from the parking lot including its reflection,video
+videos/sample_003.mp4,Remove the object with side effects,video
+images/sample_001.jpg,Remove the person from the image,image
+images/sample_002.png,Remove the bottle and its shadow from the table,image

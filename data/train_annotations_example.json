@@ -1,0 +1,27 @@
+[
+  {
+    "file_path": "videos/sample_001.mp4",
+    "text": "Remove the person walking on the street with their shadow",
+    "type": "video"
+  },
+  {
+    "file_path": "videos/sample_002.mp4",
+    "text": "Remove the car from the parking lot including its reflection",
+    "type": "video"
+  },
+  {
+    "file_path": "videos/sample_003.mp4",
+    "text": "Remove the object with side effects",
+    "type": "video"
+  },
+  {
+    "file_path": "images/sample_001.jpg",
+    "text": "Remove the person from the image",
+    "type": "image"
+  },
+  {
+    "file_path": "images/sample_002.png",
+    "text": "Remove the bottle and its shadow from the table",
+    "type": "image"
+  }
+]

@@ -1,0 +1,97 @@
+# ROSE Training Configuration
+# This configuration file contains recommended settings for training the ROSE model
+
+# Model paths
+pretrained_model_path: "./models"  # Path to base Wan2.1 model
+transformer_path: null  # Set to checkpoint path to resume training, or null to train from scratch
+config_path: "configs/wan2.1/wan_civitai.yaml"
+
+# Data configuration
+train_data_path: "data/train_annotations.json"  # Path to training data annotations
+val_data_path: "data/val_annotations.json"  # Path to validation data annotations (optional)
+
+# Video/Image configuration
+sample_size: [480, 720]  # Height, Width - adjust based on your data
+sample_n_frames: 49  # Must be 16n+1 (17, 33, 49, 65, etc.)
+sample_stride: 3  # Frame sampling stride (higher = more temporal coverage but less smooth)
+
+# Training hyperparameters
+num_train_epochs: 100
+train_batch_size: 1  # Per GPU batch size - adjust based on GPU memory
+gradient_accumulation_steps: 8  # Effective batch size = train_batch_size * gradient_accumulation_steps * num_gpus
+
+# Optimizer settings
+learning_rate: 1.0e-5  # Conservative LR for fine-tuning
+lr_scheduler: "constant_with_warmup"
+lr_warmup_steps: 500
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_weight_decay: 0.01
+adam_epsilon: 1.0e-8
+max_grad_norm: 1.0
+
+# Mixed precision and memory optimization
+mixed_precision: "bf16"  # Use "bf16" for A100/H100, "fp16" for V100, "no" for CPU
+gradient_checkpointing: true  # Enable to save memory (slight speed tradeoff)
+use_ema: true  # Exponential Moving Average for better validation
+ema_decay: 0.9999
+
+# Data augmentation
+text_dropout_prob: 0.1  # Probability to drop text for unconditional generation
+video_length_drop_prob: 0.1  # Probability to vary video length
+
+# Logging and checkpointing
+output_dir: "outputs/rose_training"
+logging_dir: null  # Defaults to output_dir/logs
+checkpointing_steps: 500  # Save checkpoint every N steps
+validation_steps: 500  # Run validation every N steps (if val_data_path provided)
+max_checkpoints: 5  # Keep only the N most recent checkpoints
+
+# Validation
+validation_prompts:
+  - "Remove the person from the video"
+  - "Remove the car with its shadow"
+  - "Remove the reflection in the mirror"
+
+# Distributed training
+dataloader_num_workers: 4  # Number of data loading workers per GPU
+seed: 42
+
+# Advanced: Bucket sampler for multi-resolution training
+use_bucket_sampler: false  # Enable for mixed resolution training
+
+# Resume training
+resume_from_checkpoint: null  # Set to "latest" or checkpoint path to resume
+
+
+# ===========================
+# Hardware-specific presets
+# ===========================
+
+# Single GPU (24GB VRAM) - e.g., RTX 3090, RTX 4090
+# train_batch_size: 1
+# gradient_accumulation_steps: 8
+# sample_n_frames: 33
+# mixed_precision: "bf16"
+# gradient_checkpointing: true
+
+# Single GPU (40GB VRAM) - e.g., A100 40GB
+# train_batch_size: 1
+# gradient_accumulation_steps: 4
+# sample_n_frames: 49
+# mixed_precision: "bf16"
+# gradient_checkpointing: true
+
+# Single GPU (80GB VRAM) - e.g., A100 80GB, H100
+# train_batch_size: 2
+# gradient_accumulation_steps: 4
+# sample_n_frames: 49
+# mixed_precision: "bf16"
+# gradient_checkpointing: false
+
+# Multi-GPU (8x A100 80GB)
+# train_batch_size: 2
+# gradient_accumulation_steps: 2
+# sample_n_frames: 49
+# mixed_precision: "bf16"
+# gradient_checkpointing: false
